@@ -1,0 +1,91 @@
+payload:
+  # Game library paths (covers Steam, Epic, Riot, EA, Ubisoft, GOG, HoYoPlay automatically)
+  - PROCESS-PATH-REGEX,(?i).*[/\\]steamapps[/\\]common[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]Epic Games[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]Riot Games[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]EA Games[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]Ubisoft Game Launcher[/\\]games[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]GOG Galaxy[/\\]Games[/\\].*
+  - PROCESS-PATH-REGEX,(?i).*[/\\]HoYoPlay[/\\]games[/\\].*
+
+  # Unreal Engine additional targets (Game Pass / 32-bit / Linux)
+  - PROCESS-NAME-REGEX,(?i).*WinGDK-Shipping.*
+  - PROCESS-NAME-REGEX,(?i).*Win32-Shipping.*
+  - PROCESS-NAME-REGEX,(?i).*Linux-Shipping.*
+
+  # Anti-cheats
+  - PROCESS-NAME-REGEX,(?i)^EasyAntiCheat.*
+  - PROCESS-NAME-REGEX,(?i).*_BE\.exe$
+  - PROCESS-NAME,BEService.exe
+  - PROCESS-NAME,BEService_x64.exe
+  - PROCESS-NAME-REGEX,(?i)^EAAntiCheat.*
+  - PROCESS-NAME,GameMon.des
+  - PROCESS-NAME,GameMon64.des
+  - PROCESS-NAME,PnkBstrA.exe
+  - PROCESS-NAME,PnkBstrB.exe
+
+  # Source / Valve (including Garry's Mod x64)
+  - PROCESS-NAME,gmod.exe
+  - PROCESS-NAME,left4dead.exe
+  - PROCESS-NAME,left4dead2.exe
+  - PROCESS-NAME,portal2.exe
+  - PROCESS-NAME,hl.exe
+  - PROCESS-NAME,Titanfall2.exe
+
+  # Binary name corrections vs upstream lists
+  - PROCESS-NAME,aces.exe
+  - PROCESS-NAME,enlisted.exe
+  - PROCESS-NAME,Crossout.exe
+  - PROCESS-NAME,Wow.exe
+  - PROCESS-NAME,WowClassic.exe
+  - PROCESS-NAME,WowB.exe
+  - PROCESS-NAME,FC24.exe
+  - PROCESS-NAME,FC25.exe
+  - PROCESS-NAME,FC26.exe
+  - PROCESS-NAME,RainbowSix_Vulkan.exe
+
+  # Standalone / external-launcher games
+  - PROCESS-NAME,RobloxPlayerBeta.exe
+  - PROCESS-NAME,RobloxPlayerLauncher.exe
+  - PROCESS-NAME,Minecraft.Windows.exe
+  - PROCESS-NAME,PrismLauncher.exe
+  - PROCESS-NAME,Modrinth App.exe
+  - PROCESS-NAME,TLauncher.exe
+  - PROCESS-NAME,LegacyLauncher.exe
+  - PROCESS-NAME,cod.exe
+  - PROCESS-NAME,ModernWarfare.exe
+  - PROCESS-NAME,bf1.exe
+  - PROCESS-NAME,bf4.exe
+  - PROCESS-NAME,bfv.exe
+  - PROCESS-NAME,BF2042.exe
+  - PROCESS-NAME,stalcraft.exe
+  - PROCESS-NAME,exbo_launcher.exe
+  - PROCESS-NAME,WorldOfWarships64.exe
+  - PROCESS-NAME,wotblitz.exe
+  - PROCESS-NAME,wgc.exe
+  - PROCESS-NAME,lgc.exe
+  - PROCESS-NAME,destiny2.exe
+  - PROCESS-NAME,Warframe.x64.exe
+  - PROCESS-NAME,DayZ_x64.exe
+  - PROCESS-NAME,arma3_x64.exe
+  - PROCESS-NAME,ArmaReforgerSteam.exe
+  - PROCESS-NAME-REGEX,(?i)^PathOfExile.*\.exe$
+  - PROCESS-NAME,RocketLeague.exe
+  - PROCESS-NAME,FallGuys_client_game.exe
+  - PROCESS-NAME,SCPSL.exe
+  - PROCESS-NAME,VRChat.exe
+  - PROCESS-NAME,Albion-Online.exe
+  - PROCESS-NAME,BlackDesert64.exe
+  - PROCESS-NAME,eso64.exe
+  - PROCESS-NAME,ffxiv_dx11.exe
+  - PROCESS-NAME,Gw2-64.exe
+
+  # Launcher helpers
+  - PROCESS-NAME,EABackgroundService.exe
+  - PROCESS-NAME,EpicWebHelper.exe
+  - PROCESS-NAME,RiotClientUx.exe
+  - PROCESS-NAME,VKPlay.exe
+
+  # Narrow well-known game ports (Valve/Steamworks UDP + Minecraft)
+  - AND,((NETWORK,UDP),(DST-PORT,27000-27100))
+  - DST-PORT,25565

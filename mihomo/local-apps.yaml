@@ -1,0 +1,9 @@
+payload:
+  # LocalSend (Windows, Linux, macOS, Android)
+  - PROCESS-NAME-REGEX,(?i).*localsend.*
+
+  # KDE Connect (Windows, Linux, macOS, Android)
+  - PROCESS-NAME-REGEX,(?i).*kdeconnect.*
+
+  # Syncthing (Windows, Linux, macOS, Android)
+  - PROCESS-NAME-REGEX,(?i).*syncthing.*
